@@ -1,0 +1,123 @@
+<div class="chart-container">
+
+  <h2 class="chart-title">
+    {{ chartOptions.title }}
+  </h2>
+
+  <!-- ================= LINE ================= -->
+
+  <svg *ngIf="chartOptions.type === 'line'"
+       viewBox="0 0 500 300"
+       class="chart">
+
+    <defs>
+      <linearGradient id="lineGradient"
+                      x1="0%" y1="0%"
+                      x2="100%" y2="0%">
+
+        <stop offset="0%" stop-color="#6366f1"/>
+        <stop offset="50%" stop-color="#8b5cf6"/>
+        <stop offset="100%" stop-color="#ec4899"/>
+
+      </linearGradient>
+    </defs>
+
+    <line x1="40" y1="10" x2="40" y2="260" stroke="#e5e7eb"></line>
+    <line x1="40" y1="260" x2="460" y2="260" stroke="#e5e7eb"></line>
+
+    <polyline
+     [attr.points]="getLinePoints()"
+      fill="none"
+      stroke="url(#lineGradient)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="line-path">
+    </polyline>
+
+    <circle
+      *ngFor="let item of chartOptions.series; let i = index"
+      [attr.cx]="40 + i * (400 / (chartOptions.series.length - 1))"
+      [attr.cy]="250 - (item.value / maxValue) * 210"
+      r="6"
+      [attr.fill]="item.color"
+      class="dot">
+
+      <title>
+        {{ item.name }} : {{ item.value }}
+      </title>
+
+    </circle>
+
+  </svg>
+<!-- ================= COLUMN ================= -->
+
+<svg *ngIf="chartOptions.type === 'column'"
+     viewBox="0 0 500 300"
+     class="chart">
+
+  <!-- Axes -->
+  <line x1="40" y1="10" x2="40" y2="260" stroke="#e5e7eb"></line>
+  <line x1="40" y1="260" x2="460" y2="260" stroke="#e5e7eb"></line>
+
+  <!-- Bars -->
+  <rect
+    *ngFor="let item of chartOptions.series; let i = index"
+
+    [attr.x]="60 + i * 120"
+    [attr.y]="260 - getBarHeight(item.value)"
+    width="60"
+    [attr.height]="getBarHeight(item.value)"
+
+    [attr.fill]="item.color"
+
+    class="bar">
+
+    <title>
+      {{ item.name }} : {{ item.value }}
+    </title>
+
+  </rect>
+
+</svg>
+
+  <!-- ================= PIE ================= -->
+
+  <svg *ngIf="chartOptions.type === 'pie'"
+       viewBox="-150 -150 300 300"
+       class="chart">
+
+    <path
+      *ngFor="let slice of pieSlices"
+      [attr.d]="slice.path"
+      [attr.fill]="slice.color"
+      class="pie-slice">
+
+      <title>
+        {{ slice.name }} : {{ slice.value }}
+      </title>
+
+    </path>
+
+  </svg>
+
+  <!-- ================= LEGEND ================= -->
+
+  <div class="legend">
+
+    <div
+      *ngFor="let item of chartOptions.series"
+      class="legend-item">
+
+      <span
+        class="legend-color"
+        [style.background]="item.color">
+      </span>
+
+      {{ item.name }} ({{ item.value }})
+
+    </div>
+
+  </div>
+
+</div>

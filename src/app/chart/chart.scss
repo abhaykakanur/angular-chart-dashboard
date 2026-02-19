@@ -1,0 +1,239 @@
+/* ================= Chart Card ================= */
+
+.chart-container {
+
+  width: 100%;
+  max-width: 760px;
+
+  padding: 22px 26px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #a5b0f1,
+    #f3b3e3,
+    #e4a8c9
+  );
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+
+  text-align: center;
+
+  max-height: 520px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  animation: fadeUp 0.6s ease-out;
+  transition: transform 0.35s ease;
+}
+
+.chart-container:hover {
+  transform: translateY(-6px);
+}
+
+
+/* ================= Card Entry ================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ================= Title ================= */
+
+.chart-title {
+
+  font-size: 24px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+
+  color: #1f2937;
+}
+
+
+/* ================= SVG Area ================= */
+
+.chart {
+
+  width: 100%;
+  max-height: 300px;
+
+  margin: 0 auto;
+}
+
+
+/* ================= Line Animation ================= */
+
+.line-path {
+
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+
+  animation: drawLine 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+/* ================= Points ================= */
+
+.dot {
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+}
+
+.dot:hover {
+
+  r: 9;
+  transform: scale(1.15);
+
+  filter: drop-shadow(0 0 14px rgba(139,92,246,0.9));
+}
+
+
+/* ================= Bars ================= */
+
+.bar {
+
+  rx: 6;
+  ry: 6;
+
+  cursor: pointer;
+
+  transform-origin: bottom;
+
+  animation: barGrow 0.9s ease-out forwards;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.bar:hover {
+
+  transform: translateY(-8px) scaleY(1.05);
+
+  filter: drop-shadow(0 8px 18px rgba(99,102,241,0.6));
+}
+
+
+/* ================= Pie ================= */
+
+svg {
+
+  transform-origin: center;
+
+  animation: pieReveal 0.8s ease-out;
+}
+
+@keyframes pieReveal {
+  from {
+    transform: rotate(-90deg) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.pie-slice {
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  transform-origin: center;
+}
+
+.pie-slice:hover {
+
+  transform: scale(1.07);
+
+  filter: drop-shadow(0 0 12px rgba(0,0,0,0.35));
+}
+
+
+/* ================= Legend ================= */
+
+.legend {
+
+  display: flex;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  margin-top: 12px;
+
+  gap: 10px;
+
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.legend-item {
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #374151;
+
+  background: rgba(99,102,241,0.08);
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  transition: transform 0.25s ease;
+}
+
+.legend-item:hover {
+  transform: scale(1.06);
+}
+
+.legend-color {
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+}
